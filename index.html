@@ -55,51 +55,70 @@
   <div class="toast-container" id="toast-container" aria-live="assertive"></div>
 
   <div id="app">
-    <!-- ═══ AUTH SCREEN ═══ -->
+    <!-- ═══ PREMIUM SPLIT AUTH SCREEN ═══ -->
     <div id="auth-screen" class="screen active" role="main">
-      <div class="auth-container">
-        <div class="auth-logo">
-          <span class="text-gradient">Nutri</span><span>Sense</span>
+      <div class="auth-split">
+        <!-- Visual/Brand Side (Left) -->
+        <div class="auth-hero">
+          <div class="auth-hero-content">
+            <div class="auth-logo" style="justify-content: flex-start; margin-bottom: var(--space-8);">
+              <span class="auth-logo-icon">🥗</span>
+              <span>NutriSense</span>
+            </div>
+            
+            <h1 class="auth-heading">
+              Next-gen nutrition intelligence, 
+              <span style="color: var(--text-secondary);">powered by AI.</span>
+            </h1>
+            
+            <p class="auth-tagline">
+              Snap a photo of your meal and let Gemini instantly break down your macros, generate personalized meal plans, and track your health.
+            </p>
+
+            <div class="auth-hero-cards">
+              <div class="auth-hero-card" style="animation-delay: 0.1s;">
+                <div class="hero-card-icon">📸</div>
+                <div>
+                  <div style="font-weight: 600; color: #fff;">Vision Analysis</div>
+                  <div style="font-size: var(--text-xs); color: var(--text-muted);">Instant macro breakdown</div>
+                </div>
+              </div>
+              <div class="auth-hero-card" style="animation-delay: 0.2s;">
+                <div class="hero-card-icon">🧠</div>
+                <div>
+                  <div style="font-weight: 600; color: #fff;">Conversational AI</div>
+                  <div style="font-size: var(--text-xs); color: var(--text-muted);">Personal nutritionist 24/7</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="auth-hero-bg"></div>
         </div>
-        <p class="auth-tagline">
-          Your AI-powered nutrition companion. Snap, analyze, and build healthier eating habits — effortlessly.
-        </p>
 
-        <div class="auth-features">
-          <div class="auth-feature">
-            <span class="auth-feature-icon">📸</span>
-            <span>AI Food Photo Analysis</span>
-          </div>
-          <div class="auth-feature">
-            <span class="auth-feature-icon">📊</span>
-            <span>Smart Health Dashboard</span>
-          </div>
-          <div class="auth-feature">
-            <span class="auth-feature-icon">🍽️</span>
-            <span>Personalized Meal Plans</span>
-          </div>
-          <div class="auth-feature">
-            <span class="auth-feature-icon">🗣️</span>
-            <span>Voice Food Logging</span>
-          </div>
-          <div class="auth-feature">
-            <span class="auth-feature-icon">💬</span>
-            <span>AI Nutritionist Chat</span>
-          </div>
-          <div class="auth-feature">
-            <span class="auth-feature-icon">🗺️</span>
-            <span>Healthy Restaurant Finder</span>
+        <!-- Login Side (Right) -->
+        <div class="auth-portal">
+          <div class="auth-portal-box card">
+            <h2 style="font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-2); color: #fff;">Welcome back</h2>
+            <p style="color: var(--text-secondary); margin-bottom: var(--space-8);">Sign in to access your dashboard</p>
+
+            <button class="btn btn-google btn-lg" id="btn-google-signin" aria-label="Sign in with Google" style="width: 100%; justify-content: center;">
+              <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              Continue with Google
+            </button>
+
+            <div class="auth-divider">
+              <span>or</span>
+            </div>
+
+            <button class="btn btn-secondary btn-lg" style="width: 100%; justify-content: center;" onclick="document.getElementById('btn-google-signin').click()">
+              Continue as Guest
+            </button>
+
+            <p style="margin-top: var(--space-8); font-size: var(--text-xs); color: var(--text-muted); text-align: center;">
+              By continuing, you acknowledge that you have read and understood, and agree to NutriSense's Terms and Conditions.
+            </p>
           </div>
         </div>
-
-        <button class="btn btn-google btn-lg" id="btn-google-signin" aria-label="Sign in with Google">
-          <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-          Sign in with Google
-        </button>
-
-        <p style="margin-top: var(--space-4); font-size: var(--text-xs); color: var(--text-muted);">
-          Powered by Google Gemini AI • Firebase • Maps
-        </p>
       </div>
     </div>
 
