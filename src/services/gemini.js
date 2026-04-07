@@ -12,7 +12,7 @@ let genAI = null;
 let model = null;
 let chatSession = null;
 
-const GEMINI_MODEL = 'gemini-1.5-flash';
+const GEMINI_MODEL = 'gemini-pro';
 
 /**
  * Initialize Gemini API
