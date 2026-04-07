@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="NutriSense — AI-Powered Food & Health Intelligence. Analyze food with photos, get personalized nutrition insights, and build healthier eating habits.">
+  <meta name="theme-color" content="#0a0f1c">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NutriSense — AI Food & Health Intelligence">
+  <meta property="og:description" content="Snap a photo of your food and get instant AI-powered nutritional analysis, personalized meal plans, and health insights.">
+  <meta property="og:type" content="website">
+
+  <!-- Security: CSP via meta tag -->
+  <meta http-equiv="Content-Security-Policy" 
+        content="default-src 'self'; 
+                 script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com https://maps.googleapis.com https://www.google.com; 
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; 
+                 font-src 'self' https://fonts.gstatic.com; 
+                 img-src 'self' data: blob: https://*.googleusercontent.com https://*.google.com https://*.googleapis.com https://*.gstatic.com; 
+                 connect-src 'self' https://*.googleapis.com https://*.google.com https://*.firebaseio.com https://*.cloudfunctions.net wss://*.firebaseio.com https://generativelanguage.googleapis.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; 
+                 frame-src https://*.google.com https://*.firebaseapp.com;">
+
+  <title>NutriSense — AI Food & Health Intelligence</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Google Charts -->
+  <script src="https://www.gstatic.com/charts/loader.js"></script>
+
+  <!-- Google Maps -->
+  <script async defer id="google-maps-script"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/src/styles/variables.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/components.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
+
+  <!-- ARIA Live Region for screen reader announcements -->
+  <div id="aria-live" aria-live="polite" aria-atomic="true" role="status"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+  <div id="app">
+    <!-- ═══ AUTH SCREEN ═══ -->
+    <div id="auth-screen" class="screen active" role="main">
+      <div class="auth-container">
+        <div class="auth-logo">
+          <span class="text-gradient">Nutri</span><span>Sense</span>
+        </div>
+        <p class="auth-tagline">
+          Your AI-powered nutrition companion. Snap, analyze, and build healthier eating habits — effortlessly.
+        </p>
+
+        <div class="auth-features">
+          <div class="auth-feature">
+            <span class="auth-feature-icon">📸</span>
+            <span>AI Food Photo Analysis</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">📊</span>
+            <span>Smart Health Dashboard</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">🍽️</span>
+            <span>Personalized Meal Plans</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">🗣️</span>
+            <span>Voice Food Logging</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">💬</span>
+            <span>AI Nutritionist Chat</span>
+          </div>
+          <div class="auth-feature">
+            <span class="auth-feature-icon">🗺️</span>
+            <span>Healthy Restaurant Finder</span>
+          </div>
+        </div>
+
+        <button class="btn btn-google btn-lg" id="btn-google-signin" aria-label="Sign in with Google">
+          <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          Sign in with Google
+        </button>
+
+        <p style="margin-top: var(--space-4); font-size: var(--text-xs); color: var(--text-muted);">
+          Powered by Google Gemini AI • Firebase • Maps
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══ MAIN APP ═══ -->
+    <div id="main-app" class="screen" role="application">
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+        <div class="sidebar-header">
+          <div class="sidebar-brand">
+            <div class="sidebar-brand-icon">🥗</div>
+            <span class="sidebar-brand-name"><span class="text-gradient">Nutri</span>Sense</span>
+          </div>
+        </div>
+
+        <div class="sidebar-nav">
+          <div class="nav-section-title">Main</div>
+          <a class="nav-item active" data-page="dashboard" href="#dashboard" role="menuitem" id="nav-dashboard">
+            <span class="nav-item-icon">📊</span>
+            <span data-i18n="nav.dashboard">Dashboard</span>
+          </a>
+          <a class="nav-item" data-page="analyzer" href="#analyzer" role="menuitem" id="nav-analyzer">
+            <span class="nav-item-icon">📸</span>
+            <span data-i18n="nav.analyzer">Food Analyzer</span>
+          </a>
+          <a class="nav-item" data-page="meal-planner" href="#meal-planner" role="menuitem" id="nav-meal-planner">
+            <span class="nav-item-icon">🍽️</span>
+            <span data-i18n="nav.meal_planner">Meal Planner</span>
+          </a>
+
+          <div class="nav-section-title">Tools</div>
+          <a class="nav-item" data-page="chat" href="#chat" role="menuitem" id="nav-chat">
+            <span class="nav-item-icon">💬</span>
+            <span data-i18n="nav.chat">AI Nutritionist</span>
+          </a>
+          <a class="nav-item" data-page="restaurants" href="#restaurants" role="menuitem" id="nav-restaurants">
+            <span class="nav-item-icon">🗺️</span>
+            <span data-i18n="nav.restaurants">Restaurant Finder</span>
+          </a>
+
+          <div class="nav-section-title">Settings</div>
+          <a class="nav-item" data-page="profile" href="#profile" role="menuitem" id="nav-profile">
+            <span class="nav-item-icon">👤</span>
+            <span data-i18n="nav.profile">My Profile</span>
+          </a>
+        </div>
+
+        <div class="sidebar-footer">
+          <!-- Language Switcher -->
+          <div class="lang-switcher" id="lang-switcher" role="radiogroup" aria-label="Language selector">
+            <button class="lang-option active" data-lang="en" role="radio" aria-checked="true">EN</button>
+            <button class="lang-option" data-lang="hi" role="radio" aria-checked="false">हिं</button>
+            <button class="lang-option" data-lang="mr" role="radio" aria-checked="false">मरा</button>
+          </div>
+
+          <div class="sidebar-user" id="sidebar-user" style="margin-top: var(--space-3);">
+            <img class="sidebar-user-avatar" id="user-avatar" src="" alt="User avatar">
+            <div class="sidebar-user-info">
+              <div class="sidebar-user-name" id="user-display-name">User</div>
+              <div class="sidebar-user-email" id="user-email">user@email.com</div>
+            </div>
+            <button class="btn btn-ghost btn-icon" id="btn-signout" aria-label="Sign out" title="Sign out">🚪</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="main-content" id="main-content">
+
+        <!-- ══ DASHBOARD PAGE ══ -->
+        <div class="page active" id="page-dashboard" role="tabpanel" aria-label="Dashboard">
+          <div class="page-header">
+            <h1 class="page-title" id="dashboard-greeting" data-i18n="dashboard.greeting">Good afternoon! 👋</h1>
+            <p class="page-subtitle" data-i18n="dashboard.subtitle">Here's your nutrition overview for today</p>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="stats-grid" id="dashboard-stats">
+            <div class="stat-card animate-fade-in-up" style="animation-delay: 0ms">
+              <div class="stat-card-icon">🔥</div>
+              <div class="stat-card-value" id="stat-calories">0</div>
+              <div class="stat-card-label" data-i18n="dashboard.calories">Calories Today</div>
+            </div>
+            <div class="stat-card animate-fade-in-up" style="animation-delay: 100ms">
+              <div class="stat-card-icon">💪</div>
+              <div class="stat-card-value" id="stat-protein">0g</div>
+              <div class="stat-card-label" data-i18n="dashboard.protein">Protein</div>
+            </div>
+            <div class="stat-card animate-fade-in-up" style="animation-delay: 200ms">
+              <div class="stat-card-icon">⚡</div>
+              <div class="stat-card-value" id="stat-carbs">0g</div>
+              <div class="stat-card-label" data-i18n="dashboard.carbs">Carbs</div>
+            </div>
+            <div class="stat-card animate-fade-in-up" style="animation-delay: 300ms">
+              <div class="stat-card-icon">🫒</div>
+              <div class="stat-card-value" id="stat-fat">0g</div>
+              <div class="stat-card-label" data-i18n="dashboard.fat">Fat</div>
+            </div>
+          </div>
+
+          <!-- Health Score + Chart Row -->
+          <div class="grid grid-2" style="margin-top: var(--space-6)">
+            <div class="card card-glow" id="health-score-card">
+              <h3 style="margin-bottom: var(--space-4)" data-i18n="dashboard.health_score">Health Score</h3>
+              <div id="health-score-gauge" style="width: 100%; height: 250px;"></div>
+              <p class="text-center" style="margin-top: var(--space-2); color: var(--text-secondary); text-align: center;" id="health-score-label" data-i18n="dashboard.score_info">Based on your nutrition balance</p>
+            </div>
+            <div class="card" id="macro-chart-card">
+              <h3 style="margin-bottom: var(--space-4)" data-i18n="dashboard.macro_breakdown">Macro Breakdown</h3>
+              <div id="macro-chart" style="width: 100%; height: 250px;"></div>
+            </div>
+          </div>
+
+          <!-- Calorie Trend Chart -->
+          <div class="card" style="margin-top: var(--space-6)">
+            <h3 style="margin-bottom: var(--space-4)" data-i18n="dashboard.weekly_trend">Weekly Calorie Trend</h3>
+            <div id="calorie-trend-chart" style="width: 100%; height: 300px;"></div>
+          </div>
+
+          <!-- Recent Meals -->
+          <div class="card" style="margin-top: var(--space-6)" id="recent-meals-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4)">
+              <h3 data-i18n="dashboard.recent_meals">Recent Meals</h3>
+              <button class="btn btn-ghost" id="btn-view-all-meals" data-i18n="dashboard.view_all">View All</button>
+            </div>
+            <div id="recent-meals-list" class="meals-timeline">
+              <p style="color: var(--text-muted); text-align: center; padding: var(--space-8);" data-i18n="dashboard.no_meals">
+                No meals logged yet. Start by analyzing your food! 📸
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="grid grid-3" style="margin-top: var(--space-6)">
+            <button class="card card-glow" style="cursor:pointer; text-align:center;" id="quick-analyze" aria-label="Analyze food">
+              <div style="font-size: 2rem; margin-bottom: var(--space-2);">📸</div>
+              <div style="font-weight: 600;" data-i18n="dashboard.quick_scan">Scan Food</div>
+              <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-1);" data-i18n="dashboard.quick_scan_desc">Photo or voice input</div>
+            </button>
+            <button class="card card-glow" style="cursor:pointer; text-align:center;" id="quick-chat" aria-label="Chat with nutritionist">
+              <div style="font-size: 2rem; margin-bottom: var(--space-2);">💬</div>
+              <div style="font-weight: 600;" data-i18n="dashboard.quick_chat">Ask AI</div>
+              <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-1);" data-i18n="dashboard.quick_chat_desc">Talk to your nutritionist</div>
+            </button>
+            <button class="card card-glow" style="cursor:pointer; text-align:center;" id="quick-plan" aria-label="Get meal plan">
+              <div style="font-size: 2rem; margin-bottom: var(--space-2);">🍽️</div>
+              <div style="font-weight: 600;" data-i18n="dashboard.quick_plan">Meal Plan</div>
+              <div style="font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-1);" data-i18n="dashboard.quick_plan_desc">AI-generated plans</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ══ FOOD ANALYZER PAGE ══ -->
+        <div class="page" id="page-analyzer" role="tabpanel" aria-label="Food Analyzer">
+          <div class="page-header">
+            <h1 class="page-title" data-i18n="analyzer.title">Food Analyzer 📸</h1>
+            <p class="page-subtitle" data-i18n="analyzer.subtitle">Upload a photo, describe your meal, or use voice input for instant AI analysis</p>
+          </div>
+
+          <div class="analyzer-grid">
+            <!-- Input Section -->
+            <div>
+              <!-- Upload Zone -->
+              <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Upload food photo">
+                <input type="file" id="file-input" accept="image/*" capture="environment" hidden aria-hidden="true">
+                <img id="food-preview" class="upload-preview" style="display:none;" alt="Food preview">
+                <div id="upload-placeholder">
+                  <div class="upload-zone-icon">📷</div>
+                  <h3 data-i18n="analyzer.upload_title">Drop your food photo here</h3>
+                  <p style="color: var(--text-muted); margin-top: var(--space-2);" data-i18n="analyzer.upload_desc">or click to browse • supports JPG, PNG, WebP</p>
+                </div>
+              </div>
+
+              <!-- Text/Voice Input -->
+              <div class="card" style="margin-top: var(--space-4);">
+                <h4 style="margin-bottom: var(--space-3);" data-i18n="analyzer.or_describe">Or describe your meal</h4>
+                <div class="input-group">
+                  <div class="chat-input-wrapper">
+                    <input type="text" class="input" id="food-text-input" 
+                           placeholder="e.g., I had dal chawal with raita for lunch" 
+                           aria-label="Describe your food"
+                           data-i18n-placeholder="analyzer.text_placeholder">
+                    <button class="btn btn-icon btn-secondary" id="btn-voice-input" aria-label="Voice input" title="Speak your meal">
+                      🎤
+                    </button>
+                    <button class="btn btn-primary" id="btn-analyze-text" aria-label="Analyze food" data-i18n="analyzer.analyze">
+                      Analyze
+                    </button>
+                  </div>
+                </div>
+                <div id="voice-status" style="display:none; margin-top: var(--space-2); font-size: var(--text-sm); color: var(--primary);">
+                  🎤 <span data-i18n="analyzer.listening">Listening...</span>
+                </div>
+              </div>
+
+              <!-- Camera Button (Mobile) -->
+              <button class="btn btn-secondary btn-lg" id="btn-camera" style="width: 100%; margin-top: var(--space-4);" aria-label="Take photo">
+                📸 <span data-i18n="analyzer.take_photo">Take Photo</span>
+              </button>
+            </div>
+
+            <!-- Results Section -->
+            <div class="analysis-results" id="analysis-results" style="display:none;">
+              <div class="card card-glow">
+                <h3 id="result-food-name" style="margin-bottom: var(--space-2);">--</h3>
+                <div style="display: flex; gap: var(--space-2); margin-bottom: var(--space-4);">
+                  <span class="badge badge-success" id="result-health-badge">Healthy</span>
+                  <span class="badge badge-info" id="result-cuisine-badge">Indian</span>
+                </div>
+
+                <!-- Health Score Gauge -->
+                <div id="result-health-gauge" style="width: 100%; height: 200px;"></div>
+
+                <!-- Calorie Display -->
+                <div style="text-align: center; margin: var(--space-4) 0;">
+                  <div style="font-size: var(--text-4xl); font-weight: 800; font-family: var(--font-display);" id="result-calories">0</div>
+                  <div style="color: var(--text-muted);" data-i18n="analyzer.calories">calories</div>
+                </div>
+              </div>
+
+              <!-- Nutrient Bars -->
+              <div class="card" id="result-nutrients">
+                <h4 style="margin-bottom: var(--space-4);" data-i18n="analyzer.nutrients">Nutritional Breakdown</h4>
+                <div class="nutrient-bar">
+                  <span class="nutrient-bar-label" data-i18n="nutrients.protein">Protein</span>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill" id="bar-protein" style="background: var(--gradient-primary); width: 0%;"></div></div>
+                  <span class="nutrient-bar-value" id="val-protein">0g</span>
+                </div>
+                <div class="nutrient-bar" style="margin-top: var(--space-3);">
+                  <span class="nutrient-bar-label" data-i18n="nutrients.carbs">Carbs</span>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill" id="bar-carbs" style="background: var(--gradient-accent); width: 0%;"></div></div>
+                  <span class="nutrient-bar-value" id="val-carbs">0g</span>
+                </div>
+                <div class="nutrient-bar" style="margin-top: var(--space-3);">
+                  <span class="nutrient-bar-label" data-i18n="nutrients.fat">Fat</span>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill" id="bar-fat" style="background: var(--gradient-warm); width: 0%;"></div></div>
+                  <span class="nutrient-bar-value" id="val-fat">0g</span>
+                </div>
+                <div class="nutrient-bar" style="margin-top: var(--space-3);">
+                  <span class="nutrient-bar-label" data-i18n="nutrients.fiber">Fiber</span>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill" id="bar-fiber" style="background: var(--gradient-health); width: 0%;"></div></div>
+                  <span class="nutrient-bar-value" id="val-fiber">0g</span>
+                </div>
+                <div class="nutrient-bar" style="margin-top: var(--space-3);">
+                  <span class="nutrient-bar-label" data-i18n="nutrients.sugar">Sugar</span>
+                  <div class="nutrient-bar-track"><div class="nutrient-bar-fill" id="bar-sugar" style="background: linear-gradient(90deg, var(--warning), var(--error)); width: 0%;"></div></div>
+                  <span class="nutrient-bar-value" id="val-sugar">0g</span>
+                </div>
+              </div>
+
+              <!-- Micronutrients -->
+              <div class="card" id="result-micronutrients">
+                <h4 style="margin-bottom: var(--space-4);" data-i18n="analyzer.micronutrients">Vitamins & Minerals</h4>
+                <div id="micronutrient-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);"></div>
+              </div>
+
+              <!-- AI Insights -->
+              <div class="card" id="result-insights">
+                <h4 style="margin-bottom: var(--space-3);" data-i18n="analyzer.insights">AI Health Insights</h4>
+                <div id="insights-content" style="font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-relaxed);"></div>
+              </div>
+
+              <!-- Healthier Alternatives -->
+              <div class="card" id="result-alternatives">
+                <h4 style="margin-bottom: var(--space-3);" data-i18n="analyzer.alternatives">Healthier Alternatives</h4>
+                <div id="alternatives-list"></div>
+              </div>
+
+              <!-- Actions -->
+              <div style="display: flex; gap: var(--space-3);">
+                <button class="btn btn-primary" id="btn-save-meal" aria-label="Save meal" data-i18n="analyzer.save">
+                  💾 Save to Log
+                </button>
+                <button class="btn btn-secondary" id="btn-new-analysis" aria-label="New analysis" data-i18n="analyzer.new">
+                  🔄 New Analysis
+                </button>
+              </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="analysis-loading" style="display:none;">
+              <div class="card" style="text-align: center; padding: var(--space-12);">
+                <div class="spinner spinner-lg" style="margin: 0 auto var(--space-4);"></div>
+                <h3 data-i18n="analyzer.analyzing">Analyzing your food...</h3>
+                <p style="color: var(--text-muted); margin-top: var(--space-2);" data-i18n="analyzer.ai_working">Our AI is identifying nutrients and health insights</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ MEAL PLANNER PAGE ══ -->
+        <div class="page" id="page-meal-planner" role="tabpanel" aria-label="Meal Planner">
+          <div class="page-header">
+            <h1 class="page-title" data-i18n="meal_planner.title">Meal Planner 🍽️</h1>
+            <p class="page-subtitle" data-i18n="meal_planner.subtitle">Get AI-powered personalized meal plans based on your health goals</p>
+          </div>
+
+          <!-- Preferences -->
+          <div class="card" style="margin-bottom: var(--space-6);">
+            <h3 style="margin-bottom: var(--space-4)" data-i18n="meal_planner.preferences">Plan Preferences</h3>
+            <div class="grid grid-3" style="gap: var(--space-4);">
+              <div class="input-group">
+                <label for="plan-diet" data-i18n="meal_planner.diet_type">Diet Type</label>
+                <select class="input" id="plan-diet">
+                  <option value="balanced">Balanced</option>
+                  <option value="vegetarian">Vegetarian</option>
+                  <option value="vegan">Vegan</option>
+                  <option value="keto">Keto</option>
+                  <option value="high-protein">High Protein</option>
+                  <option value="indian-vegetarian">Indian Vegetarian</option>
+                  <option value="indian-non-veg">Indian Non-Veg</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="plan-calories" data-i18n="meal_planner.target_calories">Target Calories</label>
+                <input type="number" class="input" id="plan-calories" placeholder="e.g., 2000" value="2000">
+              </div>
+              <div class="input-group">
+                <label for="plan-meals" data-i18n="meal_planner.meals_per_day">Meals per Day</label>
+                <select class="input" id="plan-meals">
+                  <option value="3">3 meals</option>
+                  <option value="4">4 meals + snack</option>
+                  <option value="5">5 small meals</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: var(--space-4); display: flex; gap: var(--space-2); flex-wrap: wrap;">
+              <span style="color: var(--text-secondary); font-size: var(--text-sm); align-self: center;" data-i18n="meal_planner.cuisine">Cuisine:</span>
+              <button class="chip active" data-cuisine="indian">🇮🇳 Indian</button>
+              <button class="chip" data-cuisine="continental">🌍 Continental</button>
+              <button class="chip" data-cuisine="mediterranean">🫒 Mediterranean</button>
+              <button class="chip" data-cuisine="asian">🍜 Asian</button>
+              <button class="chip" data-cuisine="mixed">🌐 Mixed</button>
+            </div>
+            <button class="btn btn-primary btn-lg" id="btn-generate-plan" style="margin-top: var(--space-6); width: 100%;" aria-label="Generate meal plan">
+              ✨ <span data-i18n="meal_planner.generate">Generate AI Meal Plan</span>
+            </button>
+          </div>
+
+          <!-- Generated Plan -->
+          <div id="meal-plan-results" style="display:none;">
+            <div id="meal-plan-summary" class="card" style="margin-bottom: var(--space-6);">
+              <h3 data-i18n="meal_planner.your_plan">Your Personalized Meal Plan</h3>
+              <div id="plan-macro-chart" style="width: 100%; height: 200px; margin-top: var(--space-4);"></div>
+            </div>
+            <div id="meal-cards-container" class="grid grid-auto"></div>
+          </div>
+
+          <!-- Loading -->
+          <div id="plan-loading" style="display:none;">
+            <div class="card" style="text-align: center; padding: var(--space-12);">
+              <div class="spinner spinner-lg" style="margin: 0 auto var(--space-4);"></div>
+              <h3 data-i18n="meal_planner.generating">Crafting your perfect meal plan...</h3>
+              <p style="color: var(--text-muted); margin-top: var(--space-2);" data-i18n="meal_planner.ai_working">Our AI is considering your preferences and nutrition goals</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ AI CHAT PAGE ══ -->
+        <div class="page" id="page-chat" role="tabpanel" aria-label="AI Nutritionist Chat">
+          <div class="page-header">
+            <h1 class="page-title" data-i18n="chat.title">AI Nutritionist 💬</h1>
+            <p class="page-subtitle" data-i18n="chat.subtitle">Ask me anything about food, nutrition, or your health goals</p>
+          </div>
+
+          <div class="chat-container">
+            <!-- Context Indicator -->
+            <div class="card card-compact" style="margin-bottom: var(--space-4); font-size: var(--text-xs); color: var(--text-muted);">
+              🧠 <span data-i18n="chat.context">AI has access to your profile, dietary preferences, and meal history for personalized advice</span>
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-messages" id="chat-messages" role="log" aria-label="Chat messages">
+              <div class="chat-message assistant">
+                <div class="chat-message-avatar">🥗</div>
+                <div class="chat-message-content">
+                  <p data-i18n="chat.welcome">Hello! I'm your AI nutritionist. I can help you with meal suggestions, nutrition questions, dietary advice, and more. How can I help you today?</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="chat-suggestions" id="chat-suggestions">
+              <button class="chip chip-suggestion" data-message="What should I eat for dinner tonight?" data-i18n="chat.suggestion_1">What should I eat for dinner?</button>
+              <button class="chip chip-suggestion" data-message="How can I increase my protein intake?" data-i18n="chat.suggestion_2">How to increase protein?</button>
+              <button class="chip chip-suggestion" data-message="Is my diet balanced this week?" data-i18n="chat.suggestion_3">Is my diet balanced?</button>
+              <button class="chip chip-suggestion" data-message="Suggest healthy Indian snacks under 200 calories" data-i18n="chat.suggestion_4">Healthy Indian snacks?</button>
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-area">
+              <div class="chat-input-wrapper">
+                <button class="btn btn-icon btn-secondary" id="btn-chat-voice" aria-label="Voice input">🎤</button>
+                <textarea class="chat-input" id="chat-input" rows="1" 
+                          placeholder="Ask about nutrition, foods, or diet tips..."
+                          aria-label="Type your message"
+                          data-i18n-placeholder="chat.input_placeholder"></textarea>
+                <button class="btn btn-primary btn-icon" id="btn-chat-send" aria-label="Send message">➤</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ RESTAURANT FINDER PAGE ══ -->
+        <div class="page" id="page-restaurants" role="tabpanel" aria-label="Restaurant Finder">
+          <div class="page-header">
+            <h1 class="page-title" data-i18n="restaurants.title">Healthy Restaurant Finder 🗺️</h1>
+            <p class="page-subtitle" data-i18n="restaurants.subtitle">Discover nutritious dining options near you powered by Google Maps</p>
+          </div>
+
+          <div class="grid grid-2" style="align-items: start;">
+            <div>
+              <!-- Search & Filters -->
+              <div class="card" style="margin-bottom: var(--space-4);">
+                <div class="input-group">
+                  <div class="chat-input-wrapper">
+                    <input type="text" class="input" id="restaurant-search" 
+                           placeholder="Search for healthy restaurants..."
+                           aria-label="Search restaurants"
+                           data-i18n-placeholder="restaurants.search_placeholder">
+                    <button class="btn btn-primary" id="btn-search-restaurants" aria-label="Search" data-i18n="restaurants.search">Search</button>
+                  </div>
+                </div>
+                <div style="display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-3);">
+                  <button class="chip active" data-type="healthy">🥗 Healthy</button>
+                  <button class="chip" data-type="vegan">🌱 Vegan</button>
+                  <button class="chip" data-type="organic">🌿 Organic</button>
+                  <button class="chip" data-type="salad">🥬 Salad Bar</button>
+                  <button class="chip" data-type="indian-veg">🇮🇳 Indian Veg</button>
+                </div>
+              </div>
+
+              <!-- Restaurant List -->
+              <div class="restaurant-list" id="restaurant-list">
+                <div class="card" style="text-align: center; padding: var(--space-8); color: var(--text-muted);">
+                  <div style="font-size: 2rem; margin-bottom: var(--space-2);">📍</div>
+                  <p data-i18n="restaurants.allow_location">Allow location access to find healthy restaurants near you</p>
+                  <button class="btn btn-primary" id="btn-get-location" style="margin-top: var(--space-4);" data-i18n="restaurants.enable_location">Enable Location</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Map -->
+            <div>
+              <div class="map-container" id="restaurant-map">
+                <div style="height: 100%; display: flex; align-items: center; justify-content: center; background: var(--bg-surface); color: var(--text-muted);">
+                  <span data-i18n="restaurants.map_loading">Loading map...</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ══ PROFILE PAGE ══ -->
+        <div class="page" id="page-profile" role="tabpanel" aria-label="User Profile">
+          <div class="page-header">
+            <h1 class="page-title" data-i18n="profile.title">My Health Profile 👤</h1>
+            <p class="page-subtitle" data-i18n="profile.subtitle">Personalize your experience for better recommendations</p>
+          </div>
+
+          <div class="grid grid-2" style="align-items: start;">
+            <!-- Personal Info -->
+            <div class="card">
+              <h3 style="margin-bottom: var(--space-4);" data-i18n="profile.personal_info">Personal Information</h3>
+              <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+                <div class="grid grid-2" style="gap: var(--space-4);">
+                  <div class="input-group">
+                    <label for="profile-age" data-i18n="profile.age">Age</label>
+                    <input type="number" class="input" id="profile-age" placeholder="25" min="10" max="120">
+                  </div>
+                  <div class="input-group">
+                    <label for="profile-gender" data-i18n="profile.gender">Gender</label>
+                    <select class="input" id="profile-gender">
+                      <option value="">Select</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-2" style="gap: var(--space-4);">
+                  <div class="input-group">
+                    <label for="profile-height" data-i18n="profile.height">Height (cm)</label>
+                    <input type="number" class="input" id="profile-height" placeholder="170" min="100" max="250">
+                  </div>
+                  <div class="input-group">
+                    <label for="profile-weight" data-i18n="profile.weight">Weight (kg)</label>
+                    <input type="number" class="input" id="profile-weight" placeholder="70" min="20" max="300">
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label for="profile-activity" data-i18n="profile.activity">Activity Level</label>
+                  <select class="input" id="profile-activity">
+                    <option value="sedentary">Sedentary (desk job)</option>
+                    <option value="light">Lightly Active (1-3 days/week)</option>
+                    <option value="moderate" selected>Moderately Active (3-5 days/week)</option>
+                    <option value="active">Very Active (6-7 days/week)</option>
+                    <option value="extreme">Extremely Active (athlete)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- BMI & Targets -->
+            <div>
+              <div class="card" style="margin-bottom: var(--space-4);">
+                <h3 style="margin-bottom: var(--space-4);" data-i18n="profile.bmi_calculator">BMI Calculator</h3>
+                <div style="text-align: center;">
+                  <div style="font-size: var(--text-5xl); font-weight: 800; font-family: var(--font-display);" id="profile-bmi">--</div>
+                  <div style="color: var(--text-muted); margin-top: var(--space-1);" id="profile-bmi-category" data-i18n="profile.enter_details">Enter your details to calculate</div>
+                  <div id="bmi-chart" style="width: 100%; height: 150px; margin-top: var(--space-4);"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3 style="margin-bottom: var(--space-4);" data-i18n="profile.daily_targets">Daily Targets</h3>
+                <div style="display: flex; flex-direction: column; gap: var(--space-3);">
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary);" data-i18n="profile.target_calories">Target Calories</span>
+                    <span style="font-weight: 700;" id="target-calories">--</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary);" data-i18n="profile.target_protein">Target Protein</span>
+                    <span style="font-weight: 700;" id="target-protein">--</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary);" data-i18n="profile.target_carbs">Target Carbs</span>
+                    <span style="font-weight: 700;" id="target-carbs">--</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-secondary);" data-i18n="profile.target_fat">Target Fat</span>
+                    <span style="font-weight: 700;" id="target-fat">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dietary Preferences -->
+            <div class="card">
+              <h3 style="margin-bottom: var(--space-4);" data-i18n="profile.dietary_prefs">Dietary Preferences</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);" id="diet-prefs">
+                <button class="chip" data-pref="vegetarian">🥬 Vegetarian</button>
+                <button class="chip" data-pref="vegan">🌱 Vegan</button>
+                <button class="chip" data-pref="eggetarian">🥚 Eggetarian</button>
+                <button class="chip" data-pref="pescatarian">🐟 Pescatarian</button>
+                <button class="chip" data-pref="keto">🥑 Keto</button>
+                <button class="chip" data-pref="paleo">🍖 Paleo</button>
+                <button class="chip" data-pref="gluten-free">🌾 Gluten Free</button>
+                <button class="chip" data-pref="dairy-free">🥛 Dairy Free</button>
+                <button class="chip" data-pref="jain">🙏 Jain</button>
+                <button class="chip" data-pref="halal">☪️ Halal</button>
+              </div>
+            </div>
+
+            <!-- Allergies -->
+            <div class="card">
+              <h3 style="margin-bottom: var(--space-4);" data-i18n="profile.allergies">Allergies & Intolerances</h3>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);" id="allergies">
+                <button class="chip" data-allergy="peanuts">🥜 Peanuts</button>
+                <button class="chip" data-allergy="tree-nuts">🌰 Tree Nuts</button>
+                <button class="chip" data-allergy="milk">🥛 Milk/Lactose</button>
+                <button class="chip" data-allergy="eggs">🥚 Eggs</button>
+                <button class="chip" data-allergy="wheat">🌾 Wheat/Gluten</button>
+                <button class="chip" data-allergy="soy">🫘 Soy</button>
+                <button class="chip" data-allergy="shellfish">🦐 Shellfish</button>
+                <button class="chip" data-allergy="fish">🐟 Fish</button>
+              </div>
+            </div>
+
+            <!-- Health Goals -->
+            <div class="card" style="grid-column: 1 / -1;">
+              <h3 style="margin-bottom: var(--space-4);" data-i18n="profile.health_goals">Health Goals</h3>
+              <div class="grid grid-3" id="health-goals" style="gap: var(--space-3);">
+                <button class="chip" data-goal="weight-loss" style="padding: var(--space-3); justify-content: center;">🏋️ Weight Loss</button>
+                <button class="chip" data-goal="muscle-gain" style="padding: var(--space-3); justify-content: center;">💪 Muscle Gain</button>
+                <button class="chip" data-goal="maintenance" style="padding: var(--space-3); justify-content: center;">⚖️ Maintenance</button>
+                <button class="chip" data-goal="energy" style="padding: var(--space-3); justify-content: center;">⚡ More Energy</button>
+                <button class="chip" data-goal="heart-health" style="padding: var(--space-3); justify-content: center;">❤️ Heart Health</button>
+                <button class="chip" data-goal="gut-health" style="padding: var(--space-3); justify-content: center;">🦠 Gut Health</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg" id="btn-save-profile" style="margin-top: var(--space-6); width: 100%;" aria-label="Save profile">
+            💾 <span data-i18n="profile.save">Save Profile</span>
+          </button>
+        </div>
+
+      </main>
+
+      <!-- Mobile Bottom Nav -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
+        <div class="bottom-nav-items">
+          <a class="bottom-nav-item active" data-page="dashboard" href="#dashboard">
+            <span class="bottom-nav-item-icon">📊</span>
+            <span data-i18n="nav.dashboard">Home</span>
+          </a>
+          <a class="bottom-nav-item" data-page="analyzer" href="#analyzer">
+            <span class="bottom-nav-item-icon">📸</span>
+            <span data-i18n="nav.analyzer">Scan</span>
+          </a>
+          <a class="bottom-nav-item" data-page="chat" href="#chat">
+            <span class="bottom-nav-item-icon">💬</span>
+            <span data-i18n="nav.chat">Chat</span>
+          </a>
+          <a class="bottom-nav-item" data-page="restaurants" href="#restaurants">
+            <span class="bottom-nav-item-icon">🗺️</span>
+            <span data-i18n="nav.restaurants">Map</span>
+          </a>
+          <a class="bottom-nav-item" data-page="profile" href="#profile">
+            <span class="bottom-nav-item-icon">👤</span>
+            <span data-i18n="nav.profile">Profile</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- App Entry -->
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

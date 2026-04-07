@@ -1,0 +1,24 @@
+{
+  "name": "nutrisense",
+  "version": "1.0.0",
+  "description": "NutriSense — AI-Powered Food & Health Intelligence. Analyze food with AI, track nutrition, get personalized meal plans.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "serve": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "firebase": "^11.3.0",
+    "@google/generative-ai": "^0.21.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  },
+  "keywords": ["food", "health", "nutrition", "ai", "gemini", "firebase", "pwa"],
+  "author": "NutriSense Team",
+  "license": "MIT"
+}
