@@ -12,7 +12,7 @@ let genAI = null;
 let model = null;
 let chatSession = null;
 
-const GEMINI_MODEL = 'gemini-2.0-flash';
+const GEMINI_MODEL = 'gemini-1.5-flash';
 
 /**
  * Initialize Gemini API
@@ -262,8 +262,8 @@ Make it practical, delicious, and nutritionally balanced. If Indian cuisine is p
     
     return plan;
   } catch (error) {
-    console.error('[Gemini] Meal plan error:', error);
-    throw new Error('Failed to generate meal plan. Please try again.');
+    console.error('[Gemini] Meal plan error details:', error);
+    throw new Error('Failed to generate meal plan: ' + (error.message || 'Please try again.'));
   }
 }
 
@@ -314,10 +314,10 @@ Guidelines:
     const result = await chatSession.sendMessage(sanitized);
     return result.response.text();
   } catch (error) {
-    console.error('[Gemini] Chat error:', error);
+    console.error('[Gemini] Chat error details:', error);
     // Reset chat session on error
     chatSession = null;
-    throw new Error('Chat error. Please try again.');
+    throw new Error('Chat error: ' + (error.message || 'Please try again.'));
   }
 }
 
