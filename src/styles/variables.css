@@ -1,33 +1,29 @@
 /* ═══════════════════════════════════════════════════════════
    NutriSense Design System — CSS Custom Properties
-   A premium dark-mode design system with health-inspired palette
+   Premium, sleek dark-mode design system
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── Color Palette ── */
-  --bg-primary: #0a0f1c;
-  --bg-secondary: #111827;
-  --bg-surface: #1a2236;
-  --bg-surface-hover: #1f2a42;
-  --bg-elevated: #243049;
+  /* ── Color Palette (Zinc / Monochrome) ── */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-surface: #121212;
+  --bg-surface-hover: #18181b;
+  --bg-elevated: #27272a;
 
-  /* Glass */
-  --glass-bg: rgba(26, 34, 54, 0.65);
+  /* Glass / Translucency */
+  --glass-bg: rgba(18, 18, 18, 0.7);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
 
-  /* Brand */
-  --primary: #00d4aa;
-  --primary-light: #33e0be;
-  --primary-dark: #00a885;
-  --primary-glow: rgba(0, 212, 170, 0.15);
-
-  --secondary: #7c3aed;
-  --secondary-light: #9b6ff5;
-  --secondary-dark: #6025cc;
-
-  --accent: #f97316;
-  --accent-light: #fb923c;
+  /* Brand / Accents */
+  --primary: #ffffff;
+  --primary-glow: rgba(255, 255, 255, 0.1);
+  --secondary: #a1a1aa;
+  
+  /* Accent Colors (Used very sparingly) */
+  --accent-blue: #3b82f6;
+  --accent-green: #10b981;
 
   /* Semantic */
   --success: #10b981;
@@ -40,22 +36,22 @@
   --info-bg: rgba(59, 130, 246, 0.1);
 
   /* Text */
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-inverse: #0a0f1c;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #52525b;
+  --text-inverse: #000000;
 
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #00d4aa 0%, #00a885 100%);
-  --gradient-hero: linear-gradient(135deg, #0a0f1c 0%, #1a2236 50%, #0a0f1c 100%);
-  --gradient-card: linear-gradient(145deg, rgba(26, 34, 54, 0.8) 0%, rgba(17, 24, 39, 0.9) 100%);
-  --gradient-accent: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
-  --gradient-warm: linear-gradient(135deg, #f97316 0%, #f59e0b 100%);
-  --gradient-health: linear-gradient(135deg, #10b981 0%, #00d4aa 100%);
-  --gradient-glow: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 212, 170, 0.06), transparent 40%);
+  --gradient-card: linear-gradient(180deg, rgba(24, 24, 27, 0.6) 0%, rgba(18, 18, 18, 0.9) 100%);
+  --gradient-hero: linear-gradient(180deg, #18181b 0%, #000000 100%);
+  --gradient-glow: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.04), transparent 40%);
+  --gradient-health: linear-gradient(90deg, #3b82f6 0%, #10b981 100%);
+  --gradient-primary: linear-gradient(90deg, #ffffff 0%, #d4d4d8 100%);
+  --gradient-accent: linear-gradient(90deg, #a1a1aa 0%, #71717a 100%);
+  --gradient-warm: linear-gradient(90deg, #f59e0b 0%, #ef4444 100%);
 
   /* ── Typography ── */
-  --font-display: 'Outfit', sans-serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 
@@ -73,9 +69,9 @@
   --leading-normal: 1.5;
   --leading-relaxed: 1.75;
 
-  --tracking-tight: -0.02em;
-  --tracking-normal: 0;
-  --tracking-wide: 0.05em;
+  --tracking-tight: -0.04em;
+  --tracking-normal: -0.01em;
+  --tracking-wide: 0.02em;
 
   /* ── Spacing ── */
   --space-1: 0.25rem;
@@ -91,27 +87,28 @@
   --space-20: 5rem;
 
   /* ── Borders & Radii ── */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.25rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
   --radius-full: 9999px;
-  --border-subtle: 1px solid rgba(255, 255, 255, 0.06);
-  --border-default: 1px solid rgba(255, 255, 255, 0.1);
-  --border-active: 1px solid var(--primary);
+  
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.08);
+  --border-default: 1px solid rgba(255, 255, 255, 0.12);
+  --border-active: 1px solid rgba(255, 255, 255, 0.4);
 
   /* ── Shadows ── */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 20px rgba(0, 212, 170, 0.2);
-  --shadow-glow-lg: 0 0 40px rgba(0, 212, 170, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.8);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  --shadow-glow: none;
+  --shadow-glow-lg: 0 0 16px rgba(255, 255, 255, 0.1);
 
   /* ── Animation ── */
-  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-fast: 150ms;
   --duration-base: 250ms;
@@ -127,11 +124,11 @@
   --z-tooltip: 500;
 
   /* ── Layout ── */
-  --sidebar-width: 280px;
+  --sidebar-width: 260px;
   --sidebar-collapsed: 72px;
   --header-height: 64px;
   --content-max-width: 1200px;
-  --bottom-nav-height: 72px;
+  --bottom-nav-height: 64px;
 }
 
 /* Reduced motion */
